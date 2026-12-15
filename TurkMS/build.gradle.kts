@@ -1,4 +1,4 @@
-version = 15
+version = 16
 
 cloudstream {
     description = "TurkMS - TMDB-powered multi-source CloudStream plugin for Turkish movies and TV series."

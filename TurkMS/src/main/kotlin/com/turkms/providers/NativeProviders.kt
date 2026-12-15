@@ -33,7 +33,6 @@ import com.turkms.sources.StartvSource
 import com.turkms.sources.TrDiziIzleSource
 import com.turkms.sources.Trt1Source
 import com.turkms.sources.TvDizilerSource
-import com.turkms.sources.Turkish123Source
 import com.turkms.sources.YabancidiziSource
 import com.turkms.toLoadResponse
 import com.turkms.toSearchResponse
@@ -191,4 +190,3 @@ class ShowTvProvider : BaseSiteProvider(ShowTvSource())
 class Trt1Provider : BaseSiteProvider(Trt1Source())
 class StartvProvider : BaseSiteProvider(StartvSource())
 class Izle7Provider : BaseSiteProvider(Izle7Source())
-class Turkish123Provider : BaseSiteProvider(Turkish123Source())

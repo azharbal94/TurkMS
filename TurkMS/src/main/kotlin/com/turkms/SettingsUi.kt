@@ -118,10 +118,6 @@ fun showSettingsDialog(context: Context) {
         text = "izle7 (izle7.com, series)"
         isChecked = TurkMSSettings.sourceIzle7
     }
-    val turkish123 = CheckBox(context).apply {
-        text = "Turkish123 (turkish123.com, series)"
-        isChecked = TurkMSSettings.sourceTurkish123
-    }
     val dailymotion = CheckBox(context).apply {
         text = "Dailymotion (movie search)"
         isChecked = TurkMSSettings.sourceDailymotion
@@ -144,7 +140,6 @@ fun showSettingsDialog(context: Context) {
     layout.addView(trt1)
     layout.addView(startv)
     layout.addView(izle7)
-    layout.addView(turkish123)
     layout.addView(dailymotion)
 
     val subtitles = CheckBox(context).apply {
@@ -307,7 +302,6 @@ fun showSettingsDialog(context: Context) {
                 startv = startv.isChecked,
                 izle7 = izle7.isChecked,
                 dailymotion = dailymotion.isChecked,
-                turkish123 = turkish123.isChecked,
                 quality = quality,
                 timeout = TurkMSSettings.requestTimeout,
                 subtitles = subtitles.isChecked,

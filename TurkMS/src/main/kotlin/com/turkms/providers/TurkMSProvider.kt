@@ -52,7 +52,6 @@ import com.turkms.sources.StartvSource
 import com.turkms.sources.TrDiziIzleSource
 import com.turkms.sources.Trt1Source
 import com.turkms.sources.TvDizilerSource
-import com.turkms.sources.Turkish123Source
 import com.turkms.sources.YabancidiziSource
 import com.turkms.sources.YoutubeMovieSource
 import com.turkms.titleScore
@@ -163,7 +162,6 @@ class TurkMSProvider : MainAPI() {
         Trt1Source(),
         StartvSource(),
         Izle7Source(),
-        Turkish123Source(),
         DailymotionSource(),
         YoutubeMovieSource(),
     )
@@ -187,7 +185,6 @@ class TurkMSProvider : MainAPI() {
             "trt1" -> TurkMSSettings.sourceTrt1
             "startv" -> TurkMSSettings.sourceStartv
             "izle7" -> TurkMSSettings.sourceIzle7
-            "turkish123" -> TurkMSSettings.sourceTurkish123
             "dailymotion" -> TurkMSSettings.sourceDailymotion
             "youtube" -> TurkMSSettings.sourceYoutube
             else -> false
@@ -706,7 +703,6 @@ class TurkMSProvider : MainAPI() {
                 "startv" -> 9
                 "trt1" -> 10
                 "izle7" -> 11
-                "turkish123" -> 12
                 "dizibox", "yabancidizi" -> 20
                 "diziizlenow", "ddizi", "trdiziizle", "dizimoly", "diziabi",
                 "tvdiziler", "canlidizi14" -> 40

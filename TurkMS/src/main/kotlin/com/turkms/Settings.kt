@@ -29,7 +29,6 @@ object TurkMSSettings {
     private const val KEY_STARTV = "source_startv"
     private const val KEY_IZLE7 = "source_izle7"
     private const val KEY_DAILYMOTION = "source_dailymotion"
-    private const val KEY_TURKISH123 = "source_turkish123"
     private const val KEY_QUALITY = "preferred_quality"
     private const val KEY_TIMEOUT = "request_timeout"
     private const val KEY_ARABIC_SUBS = "arabic_subtitles"
@@ -62,7 +61,6 @@ object TurkMSSettings {
     var sourceStartv: Boolean = true
     var sourceIzle7: Boolean = true
     var sourceDailymotion: Boolean = true
-    var sourceTurkish123: Boolean = true
     var preferredQuality: Int = 1080
     var requestTimeout: Long = 20L
     var arabicSubtitles: Boolean = true
@@ -98,7 +96,6 @@ object TurkMSSettings {
         sourceStartv = p.getBoolean(KEY_STARTV, true)
         sourceIzle7 = p.getBoolean(KEY_IZLE7, true)
         sourceDailymotion = p.getBoolean(KEY_DAILYMOTION, true)
-        sourceTurkish123 = p.getBoolean(KEY_TURKISH123, true)
         preferredQuality = p.getInt(KEY_QUALITY, 1080)
         requestTimeout = p.getLong(KEY_TIMEOUT, 20L)
         arabicSubtitles = p.getBoolean(KEY_ARABIC_SUBS, true)
@@ -131,7 +128,6 @@ object TurkMSSettings {
         startv: Boolean = true,
         izle7: Boolean = true,
         dailymotion: Boolean = true,
-        turkish123: Boolean = true,
         quality: Int,
         timeout: Long,
         subtitles: Boolean,
@@ -163,7 +159,6 @@ object TurkMSSettings {
             .putBoolean(KEY_STARTV, startv)
             .putBoolean(KEY_IZLE7, izle7)
             .putBoolean(KEY_DAILYMOTION, dailymotion)
-            .putBoolean(KEY_TURKISH123, turkish123)
             .putInt(KEY_QUALITY, quality)
             .putLong(KEY_TIMEOUT, timeout)
             .putBoolean(KEY_ARABIC_SUBS, subtitles)
@@ -194,7 +189,6 @@ object TurkMSSettings {
         sourceStartv = startv
         sourceIzle7 = izle7
         sourceDailymotion = dailymotion
-        sourceTurkish123 = turkish123
         preferredQuality = quality
         requestTimeout = timeout
         arabicSubtitles = subtitles

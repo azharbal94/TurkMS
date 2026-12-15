@@ -20,7 +20,6 @@ import com.turkms.providers.StartvProvider
 import com.turkms.providers.TrDiziIzleProvider
 import com.turkms.providers.Trt1Provider
 import com.turkms.providers.TurkMSProvider
-import com.turkms.providers.Turkish123Provider
 import com.turkms.providers.TvDizilerProvider
 import com.turkms.providers.YabancidiziProvider
 import com.turkms.providers.YoutubeProvider
@@ -51,7 +50,6 @@ class TurkMSPlugin : Plugin() {
         registerMainAPI(Trt1Provider())
         registerMainAPI(StartvProvider())
         registerMainAPI(Izle7Provider())
-        registerMainAPI(Turkish123Provider())
         registerMainAPI(DailymotionProvider())
         registerMainAPI(YoutubeProvider())
 
