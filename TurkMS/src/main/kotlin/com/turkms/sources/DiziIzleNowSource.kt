@@ -20,6 +20,10 @@ import com.turkms.firstImage
 import com.turkms.parseEpisodeNumber
 import com.turkms.parseYear
 import com.turkms.youtubeId
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 
 class DiziIzleNowSource : SiteSource() {
     override val key = "diziizlenow"
@@ -32,20 +36,26 @@ class DiziIzleNowSource : SiteSource() {
     }
 
     override suspend fun latest(page: Int): List<SiteResult> {
+        if (page < 1) return emptyList()
         // The all-series archive has 38 pages with 30 cards each. Three pages
-        // per app page makes the row 90 items without a long initial request.
+        // per app page makes the row 90 items. They are fetched together, so
+        // the row costs one round trip instead of three.
         val firstPage = (page - 1) * 3 + 1
-        val results = mutableListOf<SiteResult>()
-        for (archivePage in firstPage until firstPage + 3) {
-            val url = if (archivePage == 1) {
-                "$mainUrl/diziler/"
-            } else {
-                "$mainUrl/diziler/sayfa-$archivePage/"
-            }
-            val document = fetchDocument(url) ?: continue
-            results.addAll(parseCards(document))
+        val documents = coroutineScope {
+            (firstPage until firstPage + 3).map { archivePage ->
+                async {
+                    val url = if (archivePage == 1) {
+                        "$mainUrl/diziler/"
+                    } else {
+                        "$mainUrl/diziler/sayfa-$archivePage/"
+                    }
+                    withTimeoutOrNull(20_000) { fetchDocument(url) }
+                }
+            }.awaitAll()
         }
-        return results.distinctBy { it.url }
+        return documents.filterNotNull()
+            .flatMap { parseCards(it) }
+            .distinctBy { it.url }
     }
 
     private fun parseCards(document: org.jsoup.nodes.Document): List<SiteResult> {

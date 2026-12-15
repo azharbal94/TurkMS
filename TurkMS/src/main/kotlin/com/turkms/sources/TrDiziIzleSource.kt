@@ -21,6 +21,7 @@ import com.turkms.parseEpisodeNumber
 import com.turkms.parseJwSources
 import com.turkms.parseSeasonNumber
 import com.turkms.parseYear
+import com.turkms.titleScore
 import com.turkms.youtubeId
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -30,6 +31,13 @@ class TrDiziIzleSource : SiteSource() {
     override val mainUrl = "https://www.trdiziizle.tv"
 
     override suspend fun search(query: String): List<SiteResult> {
+        if (query.isBlank()) return emptyList()
+        // Exact and near-exact titles are answered from the cached archive, so
+        // the common case skips the site search round trip entirely.
+        val local = archiveCache?.second.orEmpty()
+            .filter { titleScore(it.name, query) >= 85 }
+        if (local.isNotEmpty()) return local.take(30)
+
         val document = fetchDocument("$mainUrl/?s=${encode(query)}") ?: return emptyList()
         return parseCards(document)
     }

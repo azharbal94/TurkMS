@@ -6,6 +6,7 @@ import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.turkms.SiteDetails
 import com.turkms.SiteResult
 import com.turkms.SiteSource
+import com.turkms.TurkMSCache
 import com.turkms.decode
 import com.turkms.emitLink
 import com.turkms.encode
@@ -119,9 +120,13 @@ class DailymotionSource : SiteSource() {
 
         val links = mutableListOf<ExtractorLink>()
         val seen = mutableSetOf<String>()
-        val keys = qualities.keys()
-        while (keys.hasNext()) {
-            val key = keys.next()
+        // Adaptive HLS ("auto") first so the player can start immediately and
+        // adjust bitrate, then the fixed renditions from highest to lowest.
+        val keys = qualities.keys().asSequence().toList().sortedWith(
+            compareBy<String> { if (it.equals("auto", true)) 0 else 1 }
+                .thenByDescending { it.toIntOrNull() ?: 0 }
+        )
+        for (key in keys) {
             val entries = qualities.optJSONArray(key) ?: continue
             for (i in 0 until entries.length()) {
                 val entry = entries.optJSONObject(i) ?: continue
@@ -151,13 +156,15 @@ class DailymotionSource : SiteSource() {
         return links.isNotEmpty()
     }
 
-    private suspend fun fetchMetadata(id: String): JSONObject? {
-        val text = fetchText(
-            url = "$mainUrl/player/metadata/video/$id",
-            referer = "$mainUrl/",
-        ) ?: return null
-        return runCatching { JSONObject(text) }.getOrNull()
-    }
+    /** Shared by details and playback, so one title costs one metadata request. */
+    private suspend fun fetchMetadata(id: String): JSONObject? =
+        TurkMSCache.getOrPut("dailymotion:meta:$id") {
+            val text = fetchText(
+                url = "$mainUrl/player/metadata/video/$id",
+                referer = "$mainUrl/",
+            )
+            text?.let { runCatching { JSONObject(it) }.getOrNull() }
+        }
 
     private fun videoId(url: String): String? {
         val patterns = listOf(
