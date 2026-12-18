@@ -1,4 +1,4 @@
-version = 16
+version = 17
 
 cloudstream {
     description = "TurkMS - TMDB-powered multi-source CloudStream plugin for Turkish movies and TV series."
@@ -6,7 +6,7 @@ cloudstream {
     status = 1
     tvTypes = listOf("Movie", "TvSeries")
     language = "en"
-    iconUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Turkey.svg/256px-Flag_of_Turkey.svg.png"
+    iconUrl = "https://raw.githubusercontent.com/azharbal94/TurkMS/main/TurkMS/assets/turkms-logo.png"
 }
 
 android {
